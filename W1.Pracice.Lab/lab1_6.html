@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+    <div id="card">
+        <h3 id="user-name"></h3>
+        <p id="user-role"></p>
+    </div>
+
+    <button id="promote-btn">Promote to Admin</button>
+
+    <script>
+        const card = document.getElementById("card");
+        const userNameView = document.getElementById("user-name");
+        const userRoleView = document.getElementById("user-role");
+        const promoteButton = document.getElementById("promote-btn");
+
+        let user = {
+            name: "Sok",
+            role: "Student"
+        };
+
+        function render() {
+            userNameView.textContent = user.name;
+            userRoleView.textContent = user.role;
+        }
+
+        render();
+
+        promoteButton.addEventListener("click", () => {
+            user.role = "Admin";
+            render();
+        });
+    </script>
+</body>
+</html>

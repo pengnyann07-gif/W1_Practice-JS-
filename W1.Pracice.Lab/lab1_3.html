@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="text" id="username" placeholder="Enter your name">
+        <button id="greet-btn"> Greet </button>
+        <p id="message"></p>
+    </body>
+    <script>
+        const button = document.getElementById("greet-btn");
+        const input = document.getElementById("username");
+        const message = document.getElementById("message");
+
+        button.addEventListener("click", () => {
+            const name = input.value;
+            if (name) {
+                message.textContent = `Hello, ${name}!`;
+            } else {
+                message.textContent = "Please enter your name.";
+                message.style.color = "red";
+            }
+        });
+         
+    </script>
+</html>

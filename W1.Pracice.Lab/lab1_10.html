@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>lab1.10</title>
+</head>
+<body>
+
+  <h2>Filter Items</h2>
+
+  <input type="text" id="search" placeholder="Type to filter..." />
+
+  <ul id="list"></ul>
+
+  <script>
+   
+    let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+
+    const ul = document.getElementById("list");
+    const input = document.getElementById("search");
+
+    // 2. render function
+    function render(filterText) {
+      // clear current list
+      ul.innerHTML = "";
+
+
+      const filteredItems = items.filter(item =>
+        item.includes(filterText)
+      );
+
+      // render filtered list
+      filteredItems.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
+
+    input.addEventListener("input", () => {
+      // 5. call render with input value
+      render(input.value);
+    });
+
+    // initial render (show all)
+    render("");
+  </script>
+
+</body>
+</html>

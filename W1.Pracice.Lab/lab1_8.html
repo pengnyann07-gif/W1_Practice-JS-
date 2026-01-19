@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <input type="text" id="new-fruit">
+        <button id="add-btn">Add Fruit</button>
+        <ul id="fruit-list"></ul>
+
+    </body>
+    <script>
+        const fruitListView = document.getElementById("fruit-list");
+        const newFruitInput = document.getElementById("new-fruit");
+        const addFruitButton = document.getElementById("add-btn");
+
+        let fruits = ["Apple", "Banana", "Orange", "Mango"];
+           function renderFruits() {
+            fruitListView.innerHTML = "";
+
+            for (let fruit of fruits) {
+                const li = document.createElement("li");
+                li.textContent = fruit;
+                fruitListView.appendChild(li);
+            }
+        }
+
+        addFruitButton.addEventListener("click", () => {
+            const newFruit = newFruitInput.value;
+
+            if (newFruit.trim() !== "") {
+                fruits.push(newFruit);
+                newFruitInput.value = "";
+                renderFruits();
+            }
+        });
+
+        renderFruits();
+        
+
+    </script>
+</html>
